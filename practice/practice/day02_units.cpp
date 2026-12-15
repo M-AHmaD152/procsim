@@ -6,6 +6,8 @@ int main(void)
 {
     const double KELVIN_OFFSET = 273.15;
     const double PA_PER_BAR = 100000.0;
+    const double PA_PER_KPA = 1000.0;
+    const double PSI_PER_BAR = 14.5038;
 
     double tempC;
     double tempF;
@@ -22,14 +24,15 @@ int main(void)
 
     // in C --> Kelvin
     double tempK = tempC + KELVIN_OFFSET;
-    double K = (tempF -32)*5/9 + 273;
+    double tempK_fromF = (tempF -32)*5/9 + KELVIN_OFFSET;
 
     double pressurePa = pressureBar * PA_PER_BAR;
-    double pressureK_Pa = pressurePa / 1000;
-    double pressure_psi = pressureBar * 14.5038;
-    cout<<"______________________\n";
+    double pressureK_Pa = pressurePa / PA_PER_KPA;
+    double pressure_psi = pressureBar * PSI_PER_BAR;
+    
+    cout<<"\n______________________\n\n";
     cout<<"Temperature: "<<tempK<<" K\n";
-    cout<<"Temperature F to K: "<<K<<" K\n";
+    cout<<"Temperature F to K: "<<tempK_fromF<<" K\n";
 
     cout<<"Pressure: "<<pressurePa<<" Pa\n";
     cout<<"Pressure: "<<pressureK_Pa<<"kPa\n";
